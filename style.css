@@ -1,0 +1,217 @@
+/* Reset de márgenes y padding, y ajuste del box-sizing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Estilos generales del body */
+body {
+  font-family: 'Roboto', sans-serif; /* Fuente principal */
+  background-color: #fff; /* Fondo oscuro */
+  color: #333; /* Color de texto */
+  line-height: 1.6; /* Espaciado entre líneas */
+}
+
+/* Encabezados */
+h1, h2, h3 {
+  font-family: 'Poppins', sans-serif; /* Fuente para títulos */
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between; /* Espacio entre logo y links */
+  align-items: center; /* Centrado vertical */
+  background-color: #fff; /* Fondo blanco */
+  padding: 1rem 2rem;
+  position: sticky; /* Fija al top al hacer scroll */
+  top: 0;
+  z-index: 1000; /* Siempre encima del contenido */
+}
+
+/* Logo */
+.logo {
+  color: #333;
+  font-size: 1.5rem;
+  font-weight: bold;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Links de navegación */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem; /* Separación entre links */
+}
+
+.nav-links a {
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative; /* Para pseudo-elementos */
+  padding-bottom: 5px;
+}
+
+/* Efecto subrayado animado en links */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 4px;
+  background-color: #ffeb3b; /* Amarillo */
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-links a:hover::after {
+  width: 100%; /* Subrayado completo al hacer hover */
+}
+
+/* Sección Hero / Principal */
+.hero {
+  display: flex;
+  flex-direction: column-reverse; /* Imagen abajo en móvil */
+  align-items: center;
+  text-align: center;
+  padding: 3rem 2rem;
+  background: linear-gradient(to right, #2196f;, #21cbf3); /* Degradado azul */
+  color: #333;
+}
+
+.hero-content {
+  max-width: 600px; /* Limita ancho del texto */
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Botón principal */
+.hero .btn {
+  display: inline-block;
+  background-color: #333;
+  color: #fff;
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.hero .btn:hover {
+  background-color: #e3f2fd; /* Cambio de color al pasar el mouse */
+}
+
+/* Imagen del hero */
+.hero-image img {
+  max-width: 200px;
+  margin-bottom: 2rem;
+}
+
+/* Secciones de información */
+.info-section {
+  padding: 3rem 2rem;
+  background-color: #ffffff;
+}
+
+/* Secciones pares con fondo diferente */
+.info-section:nth-of-type(even) {
+  background-color: #e3f2fd;
+}
+
+/* Títulos de sección */
+.info-section h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #333; /* Negro */
+}
+
+/* Contenedor de items de información */
+.info-content {
+  display: flex;
+  flex-wrap: wrap; /* Permite que los items bajen de línea en pantallas pequeñas */
+  justify-content: center;
+  gap: 2rem;
+}
+
+/* Cada item de información */
+.info-item {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Sombra ligera */
+  transition: transform 0.2s ease; /* Animación al hover */
+}
+
+.info-item:hover {
+  transform: translateY(-5px); /* Levanta el item al pasar el mouse */
+}
+
+/* Imagen dentro de cada item */
+.info-item img {
+  width: 80px;
+  margin-bottom: 1rem;
+}
+
+/* Título de cada item */
+.info-item h3 {
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem;
+  background-color: #fff;
+  color: #333;
+  margin-top: 2rem;
+}
+
+/* Contenido del footer */
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.footer-content a {
+  color: #333;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.footer-content a:hover {
+  text-decoration: underline;
+}
+
+/* Media query para pantallas medianas y grandes */
+@media (min-width: 768px) {
+  .hero {
+    flex-direction: row; /* Imagen y texto lado a lado */
+    justify-content: space-around;
+    text-align: left;
+  }
+
+  .hero-content {
+    max-width: 50%; /* Ocupa la mitad del ancho */
+  }
+
+  .hero-image img {
+    max-width: 300px; /* Imagen más grande */
+  }
+}
+
